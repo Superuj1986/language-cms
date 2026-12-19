@@ -8,19 +8,20 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { SITE_NAME } from "./brand";
 import "./app.css";
+import "./reading/reading.css";
+import { contactEmail } from "./contact.server";
+export function loader() {
+  return { contact: Boolean(contactEmail()) };
+}
+
+export function meta() {
+  return [{ title: SITE_NAME }];
+}
 
 export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
+  { rel: "icon", href: "/mark.svg", type: "image/svg+xml" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -62,7 +63,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
+    <main className="page pt-16">
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (

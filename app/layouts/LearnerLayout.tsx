@@ -1,17 +1,52 @@
-import { Link } from "react-router";
+import { Link, NavLink, useRouteLoaderData } from "react-router";
 import type { ReactNode } from "react";
-export function LearnerLayout({ children }: { children: ReactNode }) {
+import { SITE_NAME } from "../brand";
+
+type Props = {
+  children: ReactNode;
+  variant?: "home" | "account" | "page";
+};
+
+export function LearnerLayout({ children, variant = "page" }: Props) {
+  const root = useRouteLoaderData<typeof import("../root").loader>("root");
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-gray-950 dark:text-white">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-        <Link to="/" className="text-xl font-bold tracking-tight">
-          Language
+    <div className="page">
+      <header className="masthead">
+        <Link className="brand" to="/">
+          {SITE_NAME}
         </Link>
-        <Link to="/account" className="text-sm font-medium">
-          My account
-        </Link>
+        <nav className="site-nav" aria-label="Main">
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/learn">Learn</NavLink>
+          <NavLink to="/practice">Practice</NavLink>
+          <NavLink to="/progress">My progress</NavLink>
+          <NavLink to="/account">Account</NavLink>
+        </nav>
+        {variant !== "page" && (
+          <nav aria-label="Account">
+            {variant === "home" ? (
+              <Link className="outline-link" to="/login">
+                Sign in
+              </Link>
+            ) : (
+              <Link className="text-link" to="/">
+                Back home
+              </Link>
+            )}
+          </nav>
+        )}
       </header>
-      <main className="mx-auto max-w-lg px-6 py-12">{children}</main>
+      <main className={variant === "account" ? "account" : undefined}>
+        {variant === "account" && (
+          <p className="eyebrow">{SITE_NAME} account</p>
+        )}
+        {children}
+      </main>
+      {root?.contact && (
+        <footer className="entry">
+          <Link to="/contact">Contact</Link>
+        </footer>
+      )}
     </div>
   );
 }

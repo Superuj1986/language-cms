@@ -74,8 +74,8 @@ export default function Auth({
   }, [mode]);
   const busy = useNavigation().state !== "idle";
   return (
-    <LearnerLayout>
-      <h1 className="mb-6 text-3xl font-bold">{titles[mode]}</h1>
+    <LearnerLayout variant="account">
+      <h1 className="mb-6">{titles[mode]}</h1>
       {mode === "login" && (from === "signup" || from === "reset") && (
         <p role="status" className="mb-4">
           {from === "signup"
@@ -123,7 +123,7 @@ export default function Auth({
           />
         )}
         {actionData?.error && (
-          <p role="alert" className="mb-4 text-red-600">
+          <p role="alert" className="mb-4">
             {actionData.error}
           </p>
         )}

@@ -1,16 +1,19 @@
 import type { ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
-
-export function MainLayout({ children }: { children: ReactNode }) {
+export function MainLayout({
+  children,
+  showUsers = true,
+}: {
+  children: ReactNode;
+  showUsers?: boolean;
+}) {
   return (
-    <div className="min-h-screen md:flex">
-      <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+    <div className="admin md:flex">
+      <Sidebar showUsers={showUsers} />
+      <div className="min-w-0 flex-1">
         <Header />
-        <main className="flex-1 bg-gray-50 p-6 dark:bg-gray-900">
-          {children}
-        </main>
+        <main>{children}</main>
       </div>
     </div>
   );

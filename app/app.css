@@ -1,15 +1,355 @@
 @import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/fraunces";
 
+/* Paper + Clay. Keep semantic colors available to Tailwind and plain CSS. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "DM Sans Variable", Arial, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --color-paper: #fffbf6;
+  --color-ink: #432d26;
+  --color-muted: #66564f;
+  --color-clay: #a74931;
+  --color-clay-hover: #8d3d29;
+  --color-wash: #f8dfcd;
+  --color-glow: #f5edce;
+  --color-rule: color-mix(in srgb, var(--color-ink) 19%, transparent);
+  --color-error: #943d34;
+  --color-success: #215d42;
+  --radius-control: 2px;
+}
+@layer base {
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(
+        ellipse 65% 600px at 90% 0%,
+        var(--color-wash),
+        transparent 85%
+      ),
+      radial-gradient(
+        ellipse 50% 490px at 0% 490px,
+        color-mix(in srgb, var(--color-glow) 68%, transparent),
+        transparent 90%
+      ),
+      var(--color-paper);
+    color: var(--color-ink);
+    font: 400 1rem/1.55 var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(1.8125rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  h2 {
+    font-size: 1.3125rem;
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 4px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  a:hover {
+    color: var(--color-clay);
+  }
+  [role="alert"] {
+    color: var(--color-error);
+  }
+}
+@layer components {
+  .page {
+    width: min(89%, 880px);
+    margin: auto;
+    padding-bottom: 40px;
+  }
+  .masthead,
+  .actions,
+  .controls,
+  .button,
+  .outline-link,
+  .sidebar {
+    display: flex;
+    align-items: center;
+  }
+  .masthead {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-rule);
+    padding: 23px 0;
+  }
+  .brand {
+    font: 540 1.375rem/1.25 var(--font-serif);
+  }
+  .button,
+  .outline-link,
+  .controls button,
+  .field input {
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-rule);
+    min-height: 44px;
+  }
+  .button,
+  .outline-link {
+    justify-content: center;
+    font-weight: 550;
+    line-height: 1.3;
+  }
+  .outline-link {
+    font-size: 0.875rem;
+    padding: 10px 25px;
+  }
+  .button {
+    background: var(--color-clay);
+    border-color: transparent;
+    color: white;
+    padding: 13px 23px;
+  }
+  .button.danger {
+    background: var(--color-error);
+  }
+  .button:not(:disabled):hover {
+    background: var(--color-clay-hover);
+    color: white;
+  }
+  .button.secondary,
+  .controls button {
+    background: transparent;
+    border-color: var(--color-rule);
+    color: var(--color-ink);
+  }
+  .outline-link:hover,
+  .controls button:hover,
+  .button.secondary:not(:disabled):hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .text-link,
+  .account nav a,
+  .admin header a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover,
+  .account nav a,
+  .admin header a:hover {
+    text-decoration: underline;
+  }
+  .eyebrow,
+  .note-label,
+  .admin th {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .eyebrow {
+    margin-bottom: 14px;
+  }
+  .hero {
+    max-width: 680px;
+    margin: auto;
+    padding: clamp(58px, 7vw, 100px) 0;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.05vw, 3.125rem);
+  }
+  .intro {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    margin: 18px 0 28px;
+    max-width: 44ch;
+    color: var(--color-muted);
+  }
+  .actions {
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .note {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 22px;
+    align-items: center;
+    border-top: 1px solid var(--color-rule);
+    padding: 30px 0;
+    min-height: 170px;
+    scroll-margin-top: 30px;
+  }
+  .note h2 {
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .note p,
+  .account p:not([role]) {
+    color: var(--color-muted);
+  }
+  .controls {
+    gap: 15px;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .controls button {
+    width: 44px;
+    border-radius: 50%;
+    font-size: 1.375rem;
+  }
+  .account {
+    max-width: 425px;
+    margin: auto;
+    padding: clamp(42px, 6vw, 84px) 0;
+  }
+  .account h1 {
+    font-size: 1.875rem;
+  }
+  .account .button {
+    width: 100%;
+  }
+  .account nav {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .field {
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+    padding: 10px 14px;
+    background: #fff9;
+    border-color: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  }
+  .field input::placeholder {
+    color: var(--color-muted);
+  }
+  .admin main {
+    padding: clamp(1rem, 4vw, 4rem);
+    max-width: 1050px;
+    margin: auto;
+  }
+  .admin th {
+    padding: 1rem 0;
+  }
+  .admin td {
+    overflow-wrap: anywhere;
+    min-width: 8rem;
+  }
+  .admin form .field {
+    flex: 1;
+    max-width: 390px;
+  }
+  .sidebar {
+    padding: 24px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .sidebar nav a {
+    display: block;
+    padding: 9px 18px;
+    border-radius: var(--radius-control);
+    background: transparent;
+    font-weight: 500;
+  }
+  @media (min-width: 768px) {
+    .sidebar {
+      display: block;
+      min-height: 100vh;
+      min-width: 205px;
+      border-right: 1px solid var(--color-rule);
+      border-bottom: none;
+    }
+    .sidebar nav {
+      margin-top: 3rem;
+    }
+  }
+  @media (max-width: 780px) {
+    .page {
+      max-width: 550px;
+    }
+    .masthead,
+    .sidebar {
+      padding-block: 16px;
+    }
+    .hero {
+      padding: 46px 0;
+    }
+    .note {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .controls {
+      justify-content: space-between;
+    }
+    .actions {
+      gap: 14px;
+    }
+    .button,
+    .outline-link {
+      padding-inline: 15px;
+      font-size: 0.875rem;
+    }
+    .text-link {
+      font-size: 0.875rem;
+    }
+  }
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+@layer components {
+  .site-nav,
+  .row,
+  .summary {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    flex-wrap: wrap;
+  }
+  .site-nav {
+    font-size: 0.9375rem;
+  }
+  .site-nav a.active {
+    color: var(--color-clay);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .sidebar nav a.active {
+    background: var(--color-wash);
+  }
+  @media (max-width: 780px) {
+    .masthead {
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .site-nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
   }
 }

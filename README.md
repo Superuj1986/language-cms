@@ -1,6 +1,6 @@
-# Language CMS
+# SLogan CMS
 
-The web app for Language learners and administrators uses React Router 8 Framework Mode with server-side rendering, React 19, Tailwind CSS and TanStack Query. The Language API manages accounts, sessions and PostgreSQL.
+SLogan is the web app for learners and administrators. It uses React Router 8 Framework Mode with server-side rendering, React 19, Tailwind CSS and TanStack Query. The Language API manages accounts, sessions and PostgreSQL.
 
 [Change history and current progress](CHANGELOG.md) · [Developer guide](CONTRIBUTING.md)
 
@@ -27,6 +27,14 @@ The defaults require no CMS environment file. For a different public address, se
 - Register at [signup](http://localhost:5173/signup), then [sign in](http://localhost:5173/login) to view [your account](http://localhost:5173/account).
 - Use [forgot password](http://localhost:5173/forgot) to request a link. In local preview mode, open the complete link from the API checkout’s `.mail-preview/` directory.
 - The [Users directory](http://localhost:5173/admin/users) supports search and pagination. To grant access to an existing account, run `npm run admin -- you@example.com` from the API checkout using your own email.
+
+## Reading pilot
+
+Start the matching API after its Reading migration and local seed. Open /learn or /practice publicly. Sign in to begin a passage. Editors and admins can open /admin/reading from Account, save a structured draft, preview it and publish. Each publication keeps existing attempts on their original revision. Set CONTACT_EMAIL in the CMS server environment and restart to expose /contact and its footer link. Leave it unset to keep the page hidden.
+
+The [Reading resource](app/routes/reading-data.ts) forwards only the tests and attempts paths through the same-origin server. [Query hooks](app/reading/data.ts) read the catalog, history and review. [Autosave](app/reading/use-answers.ts) queues changes in memory and waits for a PostgreSQL acknowledgement for each one. Wait for Saved before closing. Unsaved changes can be lost on closing the tab. Retry failed saves in place. If another tab changed the version, reload to read the saved state. Submission waits for an empty queue.
+
+My progress lists attempts. The elapsed timer includes time away. Results use all questions as the accuracy denominator. Review starts with the question type with the most missed marks, including blanks. View all explanations opens a continuous list grouped by passage. Question links scroll to that item in the same list. Show in passage highlights the matching evidence.
 
 ## Verification
 

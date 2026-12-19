@@ -37,7 +37,7 @@ function Users() {
   });
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Users</h1>
+      <h1 className="mb-6">Users</h1>
       <form
         className="flex items-start gap-2"
         onSubmit={(e) => {
@@ -79,24 +79,29 @@ function Users() {
                 </thead>
                 <tbody>
                   {data.items.map((user) => (
-                    <tr key={user.id} className="border-b border-slate-300">
+                    <tr key={user.id} className="border-b border-rule">
                       <td className="py-4 pr-3">{user.username}</td>
                       <td className="pr-3">{user.email}</td>
-                      <td>{user.role}</td>
+                      <td>{user.role[0] + user.role.slice(1).toLowerCase()}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
-          <div className="mt-5 flex items-center gap-3">
-            <Button disabled={page === 1} onClick={() => go(page - 1)}>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Button
+              variant="secondary"
+              disabled={page === 1}
+              onClick={() => go(page - 1)}
+            >
               Previous
             </Button>
             <span>
               {page} / {Math.max(1, Math.ceil(data.total / data.pageSize))}
             </span>
             <Button
+              variant="secondary"
               disabled={page * data.pageSize >= data.total}
               onClick={() => go(page + 1)}
             >

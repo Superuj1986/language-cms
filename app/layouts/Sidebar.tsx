@@ -1,17 +1,14 @@
-import { Link } from "react-router";
-export function Sidebar() {
+import { Link, NavLink } from "react-router";
+import { SITE_NAME } from "../brand";
+export function Sidebar({ showUsers }: { showUsers: boolean }) {
   return (
-    <aside className="bg-slate-900 p-5 text-white md:w-52">
-      <Link to="/account" className="font-bold">
-        Language
+    <aside className="sidebar">
+      <Link to="/" className="brand">
+        {SITE_NAME}
       </Link>
-      <nav className="mt-5">
-        <Link
-          to="/admin/users"
-          className="block rounded bg-slate-700 px-3 py-2"
-        >
-          Users
-        </Link>
+      <nav>
+        {showUsers && <NavLink to="/admin/users">Users</NavLink>}
+        <NavLink to="/admin/reading">Reading</NavLink>
       </nav>
     </aside>
   );

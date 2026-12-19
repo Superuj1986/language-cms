@@ -1,4 +1,4 @@
-# Developing the Language CMS
+# Developing the SLogan CMS
 
 Start with [local development](README.md#local-development) and skim the [history](CHANGELOG.md). Run commands from the CMS repository root. One server-rendered React Router app serves both learners and staff.
 
@@ -40,3 +40,12 @@ Keep planned work under Next milestone. When a deployment is confirmed, move its
 Use `<branch> (<type>) <subject>` for commits. Use the actual branch and an imperative English subject without filenames. Limit the subject to 72 characters and the full header to 120. Types are `feat`, `fix`, `refactor`, `perf`, `style`, `chore`, `docs`, `test`, `ci` and `revert`.
 
 In the review notes, describe the user outcome, checks run, any untested behavior and the rollout order for paired changes. Keep secrets, reset links and personal data out of commits and screenshots.
+
+## Paper + Clay design
+
+- Spell the website name **SLogan** with uppercase S and L. Use `SITE_NAME` from [brand.ts](app/brand.ts) for visible branding and page titles. Preserve its casing in CSS.
+
+- Use the shared theme in [app.css](app/app.css) for all learner and staff pages. Reuse LearnerLayout, MainLayout, Button and Input. Keep new shared styles and tokens in that stylesheet.
+- Keep the paper background (#fffbf6) with subtle peach and gold washes. Use ink (#432d26) for text, muted brown (#66564f) for supporting copy and Clay (#a74931) for primary actions and focus. Reserve success and error colors for feedback and pair them with text or icons.
+- Set headings in upright Fraunces at weight 400. Use the shared type scale (29–40px page titles, 30px account titles, 21px section headings). Reserve the 32–50px display size for the homepage. Use DM Sans for copy, labels and controls (16px body, 14px labels). Use sentence case and natural wrapping. Avoid decorative italics, highlighted letters, forced line breaks and all-caps labels.
+- Use left-aligned text, generous space and thin rules. Keep the learner column within 880px and account forms within 425px. Avoid ornamental illustrations, heavy shadows and stacks of boxed cards. Keep controls at least 44px high with 2px corners. Preserve visible keyboard focus and check narrow screens for overflow.

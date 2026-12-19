@@ -74,15 +74,22 @@ try {
     });
   });
   await visit("/account", 302);
+  await visit("/progress", 302);
+  await visit("/admin/reading", 302);
+  await visit("/data/reading/attempts", 401);
+  await visit("/data/reading/tests", 200);
   await visit("/signup", 302, { ...credentials, username: "Language test" });
   await visit("/login", 302, credentials);
   assert.match(await visit("/account", 200), /Language test/);
+  await visit("/admin/reading", 403);
+  await visit("/data/reading/tests/drafts", 403);
   await visit("/admin/users", 403);
   await visit("/data/users", 403);
   const user = await owner.user.update({
     where: { email },
     data: { role: "ADMIN" },
   });
+  await visit("/admin/reading", 200);
   await visit("/admin/users", 200);
   assert.ok(
     (await visit("/data/users?q=" + encodeURIComponent(email), 200)).includes(

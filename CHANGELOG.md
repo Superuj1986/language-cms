@@ -1,8 +1,38 @@
-# Language CMS change history
+# SLogan CMS change history
 
 The CMS is the website used by learners and staff. This history records changes people can see and the backend support they need. Dates below mark local milestones. No production release has been recorded.
 
 ## Unreleased
+
+### 2026-12-19 · Review all explanations together
+
+Learners can read every explanation on one page, grouped by passage. Existing question links jump to the selected question. Show in passage highlights its supporting text.
+
+The CMS build and rendering checks passed locally. A two-passage test covers question order and direct links. Desktop and mobile browser checks used a sample submitted attempt. No API changes are required.
+
+### 2026-12-18 · Phase 2 · Reading pilot ready for local review
+
+**What changed.** Learners can browse lessons, practise in two panes, resume saved answers and review scores by passage and question type. Explanations highlight evidence. Staff can draft, preview and publish exercises.
+
+**Impact.** Start the [matching Reading API](https://github.com/Superuj1986/language-api/commit/c9528112fbd80c620adb117b96d36600dfb971af) first. [Pilot setup](README.md#reading-pilot) explains autosave and optional contact configuration.
+
+**Evidence.** Local rendering and account checks passed. Browser checks covered public access, publication, reload, scoring, retry, historical reviews and mobile evidence visibility. Offline recovery after closing the tab is unsupported.
+
+### 2026-12-18 · SLogan branding
+
+Learner and staff navigation, account screens and browser titles now use SLogan. The repository names and API configuration stay the same. Local rendering tests check the capitalization in navigation, account labels and browser titles.
+
+### 2026-12-18 · Paper + Clay
+
+The homepage, account screens and staff directory now share a warm paper background, Clay actions and quieter typography. The homepage keeps the interactive reading tips and removes the large illustration. See [the design guidelines](CONTRIBUTING.md#paper--clay-design) for future pages.
+
+Local verification passed with `npm run check` and `npm run test:accounts`. No API changes are required.
+
+### 2026-12-18 · Reading homepage and account design
+
+Visitors can browse three reading tips without an account. Learner pages share an original book illustration and the admin directory uses the same controls and typography. The new light palette replaces automatic dark styling. Install the updated lockfile with `npm ci` for the bundled fonts.
+
+The CMS check and paired account test passed. The homepage and tip navigation were checked in a browser. Full exercises are still planned.
 
 ### 2026-12-18 · First repository snapshot
 
@@ -22,4 +52,4 @@ Established server rendering, the initial home page, reusable controls and a bui
 
 ## Next milestone
 
-Give editors a way to publish one Reading passage and let learners resume, submit, review and retry the exercise. See the [contribution guide](CONTRIBUTING.md) for how to record future changes.
+Expand Reading question formats, timed practice and targeted review. See the [contribution guide](CONTRIBUTING.md) for how to record future changes.
