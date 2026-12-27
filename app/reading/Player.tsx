@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
-import { Button } from "../components/Button";
+
+import { Button } from "~/components/Button";
+
 import { duration, kinds, type Run } from "./data";
 import { useAnswers } from "./use-answers";
 function Clock({ run }: { run: Run }) {

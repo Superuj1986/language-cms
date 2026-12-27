@@ -1,7 +1,9 @@
 import { Form, Link, data } from "react-router";
-import { requireAccount } from "../api.server";
-import { LearnerLayout } from "../layouts/LearnerLayout";
-import { Button } from "../components/Button";
+
+import { requireAccount } from "~/api.server";
+import { LearnerLayout } from "~/layouts/LearnerLayout";
+import { Button } from "~/components/Button";
+
 import type { Route } from "./+types/account";
 export async function loader({ request }: Route.LoaderArgs) {
   return data(await requireAccount(request), {

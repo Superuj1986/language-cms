@@ -8,6 +8,7 @@ import { createServer } from "vite";
 test("a direct question link still renders every explanation grouped by passage", async (t) => {
   const vite = await createServer({
     configFile: false,
+    resolve: { tsconfigPaths: true },
     server: { middlewareMode: true, hmr: false, watch: null },
     appType: "custom",
     oxc: { jsx: { runtime: "automatic" } },

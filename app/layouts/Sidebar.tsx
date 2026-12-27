@@ -1,5 +1,6 @@
 import { Link, NavLink } from "react-router";
-import { SITE_NAME } from "../config/site";
+
+import { SITE_NAME } from "~/config/site";
 export function Sidebar({ showUsers }: { showUsers: boolean }) {
   return (
     <aside className="sidebar">

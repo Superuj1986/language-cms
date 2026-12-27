@@ -55,3 +55,9 @@ In the review notes, describe the user outcome, checks run, any untested behavio
 Group related values by responsibility. Public site constants belong in `app/config/site.ts` and runtime environment parsing belongs in `app/config/env.server.ts`. Keep `.server.ts` modules out of browser imports and public barrels. Read API_ORIGIN, CMS_ORIGIN and CONTACT_EMAIL through that configuration module. Origins accept HTTP(S), an optional port and a trailing slash, but no credentials, paths, query or fragment.
 
 Keep request enforcement in `app/origin.server.ts`, API forwarding in `app/api.server.ts`, reusable controls in `app/components/` and shells in `app/layouts/`. Feature-specific code stays with its feature, such as `app/reading/`. Extract shared code when multiple features actually use it. Group related constants and helpers in cohesive files rather than making a file per value. Add folder barrels only when they define a useful public interface. Do not create empty feature folders or a universal utilities module.
+
+## Module imports
+
+Use `~/` for dependencies outside the current directory and relative paths for files in the same directory or its child folders. Keep imports explicit. Barrels are optional public interfaces, never a requirement for every folder. Keep server-only exports out of browser-facing barrels.
+
+Use `import type` for type-only dependencies. In NestJS, injected classes and DTO classes used by runtime decorators remain value imports. Keep external dependencies before internal aliases, local imports and type-only imports. Preserve the order of side-effect imports. Generated React Router route types remain `./+types/<route>`. Build configuration and Node scripts use relative imports when their runtime does not resolve application aliases.

@@ -4,6 +4,13 @@ The CMS is the website used by learners and staff. This history records changes 
 
 ## Unreleased
 
+### 2026-12-27 · Standardize module imports
+
+**What changed.** Cross-directory imports use the application alias, local dependencies retain relative paths, and import groups follow the documented convention.
+**Impact.** CMS keeps its existing ~/ alias and relative generated route types. Server-only imports remain isolated. No runtime dependency changes.
+**Evidence.** Local typecheck, production build and all 11 CMS tests passed, including alias resolution in the isolated Reading renderer. No deployment performed.
+
+
 ### 2026-12-27 · Group shared site configuration
 
 **What changed.** Public site values and server environment parsing now have dedicated configuration modules. Contact settings share the same server configuration boundary as API and CMS origins. Existing feature and layout folders remain in place.

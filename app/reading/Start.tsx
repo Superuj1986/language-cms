@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "react-router";
+
+import { Button } from "~/components/Button";
+
 import { useStart, RequestError } from "./data";
-import { Button } from "../components/Button";
 export function Start({
   id,
   label = "Start or resume",

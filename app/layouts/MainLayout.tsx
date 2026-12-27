@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+
+import type { ReactNode } from "react";
 export function MainLayout({
   children,
   showUsers = true,

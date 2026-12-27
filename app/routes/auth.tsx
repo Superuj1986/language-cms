@@ -6,12 +6,14 @@ import {
   useNavigation,
   useSearchParams,
 } from "react-router";
+
+import { api } from "~/api.server";
+import { requireFormOrigin } from "~/origin.server";
+import { Input } from "~/components/Input";
+import { Button } from "~/components/Button";
+import { LearnerLayout } from "~/layouts/LearnerLayout";
+
 import type { Route } from "./+types/auth";
-import { api } from "../api.server";
-import { requireFormOrigin } from "../origin.server";
-import { Input } from "../components/Input";
-import { Button } from "../components/Button";
-import { LearnerLayout } from "../layouts/LearnerLayout";
 
 const titles = {
   signup: "Create account",

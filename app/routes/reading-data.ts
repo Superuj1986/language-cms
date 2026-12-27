@@ -1,5 +1,6 @@
-import { api } from "../api.server";
-import { requireFormOrigin } from "../origin.server";
+import { api } from "~/api.server";
+import { requireFormOrigin } from "~/origin.server";
+
 import type { Route } from "./+types/reading-data";
 
 const allowed =

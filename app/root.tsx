@@ -7,8 +7,9 @@ import {
   ScrollRestoration,
 } from "react-router";
 
-import type { Route } from "./+types/root";
 import { SITE_NAME } from "./config/site";
+
+import type { Route } from "./+types/root";
 import "./app.css";
 import "./reading/reading.css";
 import { contactEmail } from "./config/env.server";

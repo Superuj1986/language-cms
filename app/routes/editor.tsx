@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { requireAccount } from "../api.server";
-import { MainLayout } from "../layouts/MainLayout";
-import { Editor } from "../reading/Editor";
-import { useReading, type RecordDraft } from "../reading/data";
+
+import { requireAccount } from "~/api.server";
+import { MainLayout } from "~/layouts/MainLayout";
+import { Editor } from "~/reading/Editor";
+import { useReading, type RecordDraft } from "~/reading/data";
+
 import type { Route } from "./+types/editor";
 export async function loader({ request }: Route.LoaderArgs) {
   const account = await requireAccount(request);

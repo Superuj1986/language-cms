@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router";
-import { useReading, type Lesson } from "../reading/data";
-import { Start } from "../reading/Start";
+
+import { useReading, type Lesson } from "~/reading/data";
+import { Start } from "~/reading/Start";
 export default function Catalog() {
   const learn = useLocation().pathname.startsWith("/learn");
   const { data, error } = useReading<Lesson[]>("tests");

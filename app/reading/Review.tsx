@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+
 import { kinds, duration, type Review, type Question, type Key } from "./data";
 import { Start } from "./Start";
 type Answer = Question & Key;

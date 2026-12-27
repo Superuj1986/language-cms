@@ -4,10 +4,12 @@ import {
   QueryClientProvider,
   useQuery,
 } from "@tanstack/react-query";
-import { requireAccount, type Account } from "../api.server";
-import { Button } from "../components/Button";
-import { Input } from "../components/Input";
-import { MainLayout } from "../layouts/MainLayout";
+
+import { requireAccount, type Account } from "~/api.server";
+import { Button } from "~/components/Button";
+import { Input } from "~/components/Input";
+import { MainLayout } from "~/layouts/MainLayout";
+
 import type { Route } from "./+types/users";
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await requireAccount(request);

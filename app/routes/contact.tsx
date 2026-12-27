@@ -1,5 +1,5 @@
-import { contactEmail } from "../config/env.server";
-import { LearnerLayout } from "../layouts/LearnerLayout";
+import { contactEmail } from "~/config/env.server";
+import { LearnerLayout } from "~/layouts/LearnerLayout";
 export function loader() {
   const email = contactEmail();
   if (!email) throw new Response(null, { status: 404 });
