@@ -43,9 +43,15 @@ In the review notes, describe the user outcome, checks run, any untested behavio
 
 ## Paper + Clay design
 
-- Spell the website name **SLogan** with uppercase S and L. Use `SITE_NAME` from [brand.ts](app/brand.ts) for visible branding and page titles. Preserve its casing in CSS.
+- Spell the website name **SLogan** with uppercase S and L. Use `SITE_NAME` from [site.ts](app/config/site.ts) for visible branding and page titles. Preserve its casing in CSS.
 
 - Use the shared theme in [app.css](app/app.css) for all learner and staff pages. Reuse LearnerLayout, MainLayout, Button and Input. Keep new shared styles and tokens in that stylesheet.
 - Keep the paper background (#fffbf6) with subtle peach and gold washes. Use ink (#432d26) for text, muted brown (#66564f) for supporting copy and Clay (#a74931) for primary actions and focus. Reserve success and error colors for feedback and pair them with text or icons.
 - Set headings in upright Fraunces at weight 400. Use the shared type scale (29–40px page titles, 30px account titles, 21px section headings). Reserve the 32–50px display size for the homepage. Use DM Sans for copy, labels and controls (16px body, 14px labels). Use sentence case and natural wrapping. Avoid decorative italics, highlighted letters, forced line breaks and all-caps labels.
 - Use left-aligned text, generous space and thin rules. Keep the learner column within 880px and account forms within 425px. Avoid ornamental illustrations, heavy shadows and stacks of boxed cards. Keep controls at least 44px high with 2px corners. Preserve visible keyboard focus and check narrow screens for overflow.
+
+## Shared code and configuration
+
+Group related values by responsibility. Public site constants belong in `app/config/site.ts` and runtime environment parsing belongs in `app/config/env.server.ts`. Keep `.server.ts` modules out of browser imports and public barrels. Read API_ORIGIN, CMS_ORIGIN and CONTACT_EMAIL through that configuration module. Origins accept HTTP(S), an optional port and a trailing slash, but no credentials, paths, query or fragment.
+
+Keep request enforcement in `app/origin.server.ts`, API forwarding in `app/api.server.ts`, reusable controls in `app/components/` and shells in `app/layouts/`. Feature-specific code stays with its feature, such as `app/reading/`. Extract shared code when multiple features actually use it. Group related constants and helpers in cohesive files rather than making a file per value. Add folder barrels only when they define a useful public interface. Do not create empty feature folders or a universal utilities module.

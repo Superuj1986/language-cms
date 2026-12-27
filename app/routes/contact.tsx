@@ -1,4 +1,4 @@
-import { contactEmail } from "../contact.server";
+import { contactEmail } from "../config/env.server";
 import { LearnerLayout } from "../layouts/LearnerLayout";
 export function loader() {
   const email = contactEmail();

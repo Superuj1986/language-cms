@@ -1,6 +1,6 @@
 import { Link, NavLink, useRouteLoaderData } from "react-router";
 import type { ReactNode } from "react";
-import { SITE_NAME } from "../brand";
+import { SITE_NAME } from "../config/site";
 
 type Props = {
   children: ReactNode;

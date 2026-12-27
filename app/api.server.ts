@@ -1,4 +1,5 @@
 import { redirect } from "react-router";
+import { apiOrigin } from "./config/env.server";
 export type Account = {
   id: string;
   username: string;
@@ -12,16 +13,13 @@ export async function api(request: Request, path: string, body?: unknown) {
       .get("cookie")
       ?.match(/(?:^|;\s*)(language_sid=[a-f0-9]{64})(?:;|$)/)?.[1] ?? "";
   try {
-    return await fetch(
-      (process.env.API_ORIGIN || "http://127.0.0.1:3000") + path,
-      {
-        method: body ? "POST" : "GET",
-        headers: { "Content-Type": "application/json", cookie },
-        body: body ? JSON.stringify(body) : undefined,
-        redirect: "error",
-        signal: AbortSignal.timeout(10000),
-      },
-    );
+    return await fetch(apiOrigin() + path, {
+      method: body ? "POST" : "GET",
+      headers: { "Content-Type": "application/json", cookie },
+      body: body ? JSON.stringify(body) : undefined,
+      redirect: "error",
+      signal: AbortSignal.timeout(10000),
+    });
   } catch {
     throw new Response("The API is unavailable. Try again shortly.", {
       status: 503,

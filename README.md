@@ -26,7 +26,7 @@ The defaults require no CMS environment file. For a different public address, se
 
 Set `CMS_ORIGIN=https://dotuanlong.cv` on the CMS and API and set `NODE_ENV=production` for the running services. The CMS needs an `API_ORIGIN` reachable from its server. Use HTTPS for a public API endpoint. Keep form bodies, session cookies and reset tokens out of access logs.
 
-React Router checks action origins before route code runs. The [build configuration](react-router.config.ts) permits the exact public host defined in [origin.server.ts](app/origin.server.ts) when the proxy connects to Node over HTTP. The routes also check the full origin, including HTTPS. For a domain change, update the public origin, rebuild and redeploy the CMS, and update the runtime settings. Avoid wildcard hosts.
+React Router checks action origins before route code runs. The [build configuration](react-router.config.ts) permits the exact public host defined in [site.ts](app/config/site.ts) when the proxy connects to Node over HTTP. The routes also check the full origin, including HTTPS. For a domain change, update the public origin, rebuild and redeploy the CMS, and update the runtime settings. Avoid wildcard hosts.
 
 After deployment, open the HTTPS login page. Check a rejected login with a test account and a successful sign-in. An HTTP 400 with a generic error on `/login.data` can indicate a proxy origin mismatch. Verify the configured origin and rebuilt CMS before investigating credentials. A 403 can indicate the route's full origin check failed.
 

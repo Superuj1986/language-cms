@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { SITE_NAME } from "../brand";
+import { SITE_NAME } from "../config/site";
 import { LearnerLayout } from "../layouts/LearnerLayout";
 
 export function meta() {

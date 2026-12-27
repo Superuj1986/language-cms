@@ -8,10 +8,10 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import { SITE_NAME } from "./brand";
+import { SITE_NAME } from "./config/site";
 import "./app.css";
 import "./reading/reading.css";
-import { contactEmail } from "./contact.server";
+import { contactEmail } from "./config/env.server";
 export function loader() {
   return { contact: Boolean(contactEmail()) };
 }

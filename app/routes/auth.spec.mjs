@@ -76,3 +76,36 @@ test("untrusted origins cannot submit login or reading changes", async (t) => {
   }
   assert.equal(api.mock.callCount(), 0);
 });
+
+test("server configuration normalizes origins before forwarding", async (t) => {
+  const previous = {
+    API_ORIGIN: process.env.API_ORIGIN,
+    CMS_ORIGIN: process.env.CMS_ORIGIN,
+  };
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  process.env.API_ORIGIN = " https://api.example.test/ ";
+  process.env.CMS_ORIGIN = origin + "/";
+  const api = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ message: "Invalid email or password" }, { status: 401 }),
+  );
+  await submit("/login.data", {});
+  assert.equal(api.mock.callCount(), 1);
+  assert.equal(
+    api.mock.calls[0].arguments[0],
+    "https://api.example.test/auth/login",
+  );
+  t.mock.method(console, "error", () => {});
+  process.env.API_ORIGIN = "https://api.example.test/unexpected-path";
+  const rejected = await submit("/login.data", {});
+  assert.equal(rejected.status, 503);
+  assert.equal(api.mock.callCount(), 1);
+  process.env.CMS_ORIGIN = "https://dotuanlong.cv/unexpected-path";
+  const invalidOrigin = await submit("/login.data", {});
+  assert.equal(invalidOrigin.status, 500);
+  assert.equal(api.mock.callCount(), 1);
+});
