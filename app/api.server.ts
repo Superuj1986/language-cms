@@ -33,5 +33,7 @@ export async function requireAccount(request: Request): Promise<Account> {
   if (res.status === 401) throw redirect("/login");
   if (!res.ok)
     throw new Response("Could not load account", { status: res.status });
-  return (await res.json()).data;
+  const { id, username, email, role, createdAt }: Account = (await res.json())
+    .data;
+  return { id, username, email, role, createdAt };
 }

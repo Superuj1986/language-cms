@@ -1,4 +1,5 @@
 import { api } from "../api.server";
+import { requireFormOrigin } from "../origin.server";
 import type { Route } from "./+types/reading-data";
 
 const allowed =
@@ -18,12 +19,7 @@ export function loader({ request, params }: Route.LoaderArgs) {
   return forward(request, params["*"]);
 }
 export async function action({ request, params }: Route.ActionArgs) {
-  if (
-    request.method !== "POST" ||
-    request.headers.get("origin") !==
-      (process.env.CMS_ORIGIN || new URL(request.url).origin)
-  )
-    throw new Response(null, { status: 403 });
+  requireFormOrigin(request);
   if (request.headers.get("content-type") !== "application/json")
     throw new Response(null, { status: 415 });
   const body = await request.json().catch(() => null);

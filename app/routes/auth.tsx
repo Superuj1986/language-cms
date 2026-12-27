@@ -8,6 +8,7 @@ import {
 } from "react-router";
 import type { Route } from "./+types/auth";
 import { api } from "../api.server";
+import { requireFormOrigin } from "../origin.server";
 import { Input } from "../components/Input";
 import { Button } from "../components/Button";
 import { LearnerLayout } from "../layouts/LearnerLayout";
@@ -27,32 +28,40 @@ function modeOf(value: string) {
 export function loader({ params }: Route.LoaderArgs) {
   return modeOf(params.mode);
 }
+export const headers = () => ({ "Cache-Control": "private, no-store" });
+
+// Never relay upstream error bodies. They may contain submitted values.
+function authError(mode: keyof typeof titles, status: number) {
+  if (status === 429) return "Too many attempts. Please wait a minute.";
+  if (status >= 500)
+    return "The account service is unavailable. Try again shortly.";
+  if (mode === "login") return "Invalid email or password.";
+  if (mode === "reset")
+    return "Check your password or request a new reset link.";
+  if (mode === "signup")
+    return "Could not create the account. Check your details or try signing in.";
+  return "Could not complete the request. Check your details and try again.";
+}
+
 export async function action({ request, params }: Route.ActionArgs) {
   const mode = modeOf(params.mode);
-  const origin = request.headers.get("origin");
-  if (origin !== (process.env.CMS_ORIGIN || new URL(request.url).origin))
-    throw new Response("Invalid origin", { status: 403 });
+  requireFormOrigin(request);
   const input = Object.fromEntries(await request.formData());
   const res = await api(request, "/auth/" + mode, input);
-  if (!res.ok && !(mode === "logout" && res.status === 401)) {
-    const message = (await res.json()).message;
-    return {
-      error:
-        res.status === 429
-          ? "Too many attempts. Please wait a minute."
-          : Array.isArray(message)
-            ? message.join(". ")
-            : String(message),
-    };
-  }
+  if (!res.ok && !(mode === "logout" && res.status === 401))
+    return { error: authError(mode, res.status) };
   if (mode === "forgot")
     return {
       notice:
         "If the email is registered, a reset link will be sent. It expires in 15 minutes.",
     };
-  const headers = new Headers();
+  const headers = new Headers({ "Cache-Control": "private, no-store" });
   const cookie = res.headers.get("set-cookie");
-  if (cookie) headers.set("Set-Cookie", cookie);
+  if (
+    (mode === "login" || mode === "logout") &&
+    cookie?.startsWith("language_sid=")
+  )
+    headers.set("Set-Cookie", cookie);
   return redirect(
     mode === "login"
       ? "/account"

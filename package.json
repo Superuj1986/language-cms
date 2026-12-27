@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
-    "test": "node --test app/routes/home.spec.mjs app/reading/Review.spec.mjs",
+    "test": "node --test app/routes/home.spec.mjs app/routes/auth.spec.mjs app/reading/Review.spec.mjs",
     "check": "npm run typecheck && npm run build && npm test",
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",

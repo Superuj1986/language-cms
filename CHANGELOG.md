@@ -4,6 +4,12 @@ The CMS is the website used by learners and staff. This history records changes 
 
 ## Unreleased
 
+### 2026-12-27 · Sign-in behind the HTTPS proxy
+
+The CMS accepts form submissions from the exact SLogan public host when the proxy forwards over HTTP. Account and Reading actions still require the expected full origin. Account pages return only public profile fields and fixed error messages.
+
+The [proxy settings](README.md#hosting-behind-an-https-proxy) require a rebuilt CMS. Local tests covered proxied login, cross-site rejection, response privacy and the paired account flow. Live verification after redeployment remains pending.
+
 ### 2026-12-19 · Review all explanations together
 
 Learners can read every explanation on one page, grouped by passage. Existing question links jump to the selected question. Show in passage highlights its supporting text.
