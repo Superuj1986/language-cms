@@ -7,7 +7,7 @@ import { MainLayout } from "@/layouts/MainLayout";
 import { Editor } from "@/reading/Editor";
 import { useReading, type RecordDraft } from "@/reading/data";
 
-import type { Route } from "./+types/editor";
+import type { Route } from "./+types/admin.reading._index";
 export async function loader({ request }: Route.LoaderArgs) {
   const account = await requireAccount(request);
   if (!["ADMIN", "EDITOR"].includes(account.role))

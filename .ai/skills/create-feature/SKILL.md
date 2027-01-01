@@ -206,7 +206,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 export default FeatureNamePage
 ```
 
-Register the page in `app/routes.ts`, together with the resource route behind `data/feature-name`.
+The file name sets the address, so `app/routes.ts` does not change. Add the resource route behind `data/feature-name` the same way, for example `app/routes/data.feature-name.ts`.
 
 ## Step 7: Create the Page Component
 

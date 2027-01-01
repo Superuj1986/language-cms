@@ -112,7 +112,7 @@ app/
 ├── layouts/         # Learner and staff layouts
 ├── config/          # Site name and environment settings
 ├── api.server.ts    # Requests to the API, server only
-└── routes.ts        # Route registration
+└── routes.ts        # Builds routes from file names
 ```
 
 ## Hosting behind an HTTPS proxy

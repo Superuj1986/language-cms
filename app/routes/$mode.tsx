@@ -13,7 +13,7 @@ import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 import { LearnerLayout } from "@/layouts/LearnerLayout";
 
-import type { Route } from "./+types/auth";
+import type { Route } from "./+types/$mode";
 
 const titles = {
   signup: "Create account",

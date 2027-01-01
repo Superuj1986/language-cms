@@ -79,7 +79,7 @@ Use React components. Shared components are in `app/shared/components/`.
 |------|-------|
 | [GUIDELINES.md](GUIDELINES.md) | Coding guidelines |
 | [docs/image-assets-guide.md](docs/image-assets-guide.md) | Where images go and how to import them |
-| [app/routes.ts](app/routes.ts) | Route registration |
+| [app/routes.ts](app/routes.ts) | Builds the routes from the file names in `app/routes/` |
 | [app/api.server.ts](app/api.server.ts) | Server-side requests to the API |
 | [app/reading/use-answers.ts](app/reading/use-answers.ts) | Answer autosave |
 | [app/app.css](app/app.css) | Theme. The design rules are in [CONTRIBUTING.md](CONTRIBUTING.md#paper--clay-design) |

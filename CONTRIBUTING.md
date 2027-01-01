@@ -6,16 +6,16 @@ Start with [local development](README.md#local-development) and skim the [histor
 
 Follow an administrator searching for a learner at `/admin/users`.
 
-1. [Route registration](app/routes.ts) connects the page and its data endpoint. The [Users loader](app/routes/users.tsx) checks the signed-in account before rendering the staff layout.
+1. [File names](app/routes.ts) set the addresses, so `admin.users._index.tsx` serves `/admin/users`. The [Users loader](app/routes/admin.users._index.tsx) checks the signed-in account before rendering the staff layout.
 2. The page uses TanStack Query to request `/data/users`. The query key includes the search term and page number, so different result pages have separate cache entries.
-3. The [resource route](app/routes/users-data.ts) forwards the query to NestJS through the [server helper](app/api.server.ts). The API checks the role again.
+3. The [resource route](app/routes/data.users.ts) forwards the query to NestJS through the [server helper](app/api.server.ts). The API checks the role again.
 4. The page renders results or a loading, empty or error state. Changing the search resets pagination to page one. Search and page are still in component state, so a reload loses them. New pages keep them in the URL, as described in [URL state](.ai/rules/url-state.md).
 
 ## Make a feature change
 
 - Read the local [React Router instructions](.agents/skills/react-router/SKILL.md) and [Framework Mode reference](.agents/skills/react-router/references/framework-mode.md) before route changes. Preserve SSR and [the root document](app/root.tsx).
-- Register routes explicitly in `app/routes.ts`. Keep route modules in `app/routes/`. Put a new feature in `app/features/` and follow [feature structure](.ai/rules/feature-structure.md). Reuse [LearnerLayout](app/layouts/LearnerLayout.tsx) for learners and [MainLayout](app/layouts/MainLayout.tsx) for staff.
-- Use loaders for access and redirects. Use typed TanStack Query hooks with same-origin resources for business data. For account mutations, follow the [form actions](app/routes/auth.tsx). Keep credentials on the server.
+- Add a route as a file in `app/routes/`. Its name sets the address, as in [GUIDELINES.md](GUIDELINES.md#92-route-file-naming). Put a new feature in `app/features/` and follow [feature structure](.ai/rules/feature-structure.md). Reuse [LearnerLayout](app/layouts/LearnerLayout.tsx) for learners and [MainLayout](app/layouts/MainLayout.tsx) for staff.
+- Use loaders for access and redirects. Use typed TanStack Query hooks with same-origin resources for business data. For account mutations, follow the [form actions](app/routes/$mode.tsx). Keep credentials on the server.
 - Verify the API contract before changing fields. For example, adding a directory filter affects the form, query key, resource parameters and API validation. Reset the page when filters change.
 
 ## Before review

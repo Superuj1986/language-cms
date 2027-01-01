@@ -1,6 +1,6 @@
 import { api } from "@/api.server";
 
-import type { Route } from "./+types/users-data";
+import type { Route } from "./+types/data.users";
 export async function loader({ request }: Route.LoaderArgs) {
   const query = new URL(request.url).searchParams;
   const params = new URLSearchParams({

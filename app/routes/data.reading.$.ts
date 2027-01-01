@@ -1,7 +1,7 @@
 import { api } from "@/api.server";
 import { requireFormOrigin } from "@/origin.server";
 
-import type { Route } from "./+types/reading-data";
+import type { Route } from "./+types/data.reading.$";
 
 const allowed =
   /^(tests(\/drafts(\/[a-f0-9-]{36}(\/publish)?)?)?|attempts(\/[a-f0-9-]{36}(\/(answers|submit))?)?)$/;

@@ -4,7 +4,7 @@
 
 | Form | Pattern | Reference |
 |---|---|---|
-| Account | React Router `Form` and a route `action` | `app/routes/auth.tsx` |
+| Account | React Router `Form` and a route `action` | `app/routes/$mode.tsx` |
 | Business data | React state and a mutation hook | `ReadingTestTitleForm` below |
 
 ## Account Form
@@ -15,7 +15,7 @@ export async function action({ request }: Route.ActionArgs) {
   const input = Object.fromEntries(await request.formData());
   const res = await api(request, "/auth/login", input);
   if (!res.ok) return { error: "Invalid email or password." };
-  // Copy the session cookie to the response, then redirect. See routes/auth.tsx.
+  // Copy the session cookie to the response, then redirect. See routes/$mode.tsx.
 }
 
 export default function Login({ actionData }: Route.ComponentProps) {

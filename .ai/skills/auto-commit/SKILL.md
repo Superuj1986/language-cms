@@ -210,7 +210,7 @@ filtered list. Both values now live in the query string, and changing the
 search returns to page one.
 ---
 
-Files: app/routes/users.tsx, app/routes/users-data.ts, CHANGELOG.md
+Files: app/routes/admin.users._index.tsx, app/routes/data.users.ts, CHANGELOG.md
 
 Approve? (yes / edit / split the commit)
 ```

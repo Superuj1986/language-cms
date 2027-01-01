@@ -2,6 +2,12 @@
 
 The CMS is the website used by learners and staff. This history records changes people can see and the backend support they need.
 
+### 2027-01-01 · File-based routes · Set page addresses from file names
+
+**What changed.** Files in `app/routes/` now set the page addresses. Every address stays the same.
+**Impact.** Run `npm ci` for the new development package `@react-router/fs-routes`. Add a page by adding a route file.
+**Evidence.** Type check, build and 11 tests passed. The old and new routes opened the same screen for 36 sample addresses, and the public pages loaded from the production build. In a separate copy with a test database, practice, autosave, results, explanations, progress and Users worked. Publishing was not tested.
+
 ### 2027-01-01 · Import alias · Use @/ for CMS imports
 
 **What changed.** CMS imports use `@/` instead of `~/`, and the old alias is gone.
