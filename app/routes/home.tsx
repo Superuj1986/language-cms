@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
-import { SITE_NAME } from "~/config/site";
-import { LearnerLayout } from "~/layouts/LearnerLayout";
+import { SITE_NAME } from "@/config/site";
+import { LearnerLayout } from "@/layouts/LearnerLayout";
 
 export function meta() {
   return [{ title: `${SITE_NAME} | IELTS Reading` }];

@@ -2,6 +2,12 @@
 
 The CMS is the website used by learners and staff. This history records changes people can see and the backend support they need.
 
+### 2027-01-01 · Import alias · Use @/ for CMS imports
+
+**What changed.** CMS imports use `@/` instead of `~/`, and the old alias is gone.
+**Impact.** Open branches that still use `~/` need updating.
+**Evidence.** Type check, build and 11 tests passed.
+
 ### 2026-12-27 · Standardize module imports
 
 **What changed.** Cross-directory imports use the application alias, local dependencies retain relative paths, and import groups follow the documented convention.

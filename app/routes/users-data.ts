@@ -1,4 +1,4 @@
-import { api } from "~/api.server";
+import { api } from "@/api.server";
 
 import type { Route } from "./+types/users-data";
 export async function loader({ request }: Route.LoaderArgs) {

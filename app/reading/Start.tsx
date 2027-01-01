@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router";
 
-import { Button } from "~/components/Button";
+import { Button } from "@/components/Button";
 
 import { useStart, RequestError } from "./data";
 export function Start({

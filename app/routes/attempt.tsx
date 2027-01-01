@@ -1,9 +1,9 @@
 import { Navigate, useLocation, useMatch, useParams } from "react-router";
 
-import { requireAccount } from "~/api.server";
-import { type Run, type Review, useReading } from "~/reading/data";
-import { Player } from "~/reading/Player";
-import { Results, Explanation } from "~/reading/Review";
+import { requireAccount } from "@/api.server";
+import { type Run, type Review, useReading } from "@/reading/data";
+import { Player } from "@/reading/Player";
+import { Results, Explanation } from "@/reading/Review";
 export async function loader({ request }: { request: Request }) {
   await requireAccount(request);
   return null;

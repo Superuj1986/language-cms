@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 
-import { Button } from "~/components/Button";
+import { Button } from "@/components/Button";
 
 import { type Draft, type RecordDraft, kinds, send } from "./data";
 type Item = Draft["questions"][number];

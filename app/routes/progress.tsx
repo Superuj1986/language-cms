@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 
-import { requireAccount } from "~/api.server";
-import { type HistoryItem, useReading } from "~/reading/data";
+import { requireAccount } from "@/api.server";
+import { type HistoryItem, useReading } from "@/reading/data";
 export async function loader({ request }: { request: Request }) {
   await requireAccount(request);
   return null;
