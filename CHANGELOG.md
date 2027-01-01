@@ -1,8 +1,6 @@
 # SLogan CMS change history
 
-The CMS is the website used by learners and staff. This history records changes people can see and the backend support they need. Dates below mark local milestones. No production release has been recorded.
-
-## Unreleased
+The CMS is the website used by learners and staff. This history records changes people can see and the backend support they need.
 
 ### 2026-12-27 · Standardize module imports
 

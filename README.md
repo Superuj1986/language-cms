@@ -1,62 +1,148 @@
-# SLogan CMS
+<div align="center">
 
-SLogan is the web app for learners and administrators. It uses React Router 8 Framework Mode with server-side rendering, React 19, Tailwind CSS and TanStack Query. The Language API manages accounts, sessions and PostgreSQL.
+<img src="public/mark.svg" alt="SLogan logo" width="88" />
 
-[Change history and current progress](CHANGELOG.md) · [Developer guide](CONTRIBUTING.md)
+# SLogan
+
+**Learn a strategy. Practise it. See exactly why each answer was right or wrong.**
+
+A calm place to prepare for language exams, starting with IELTS Academic Reading.
+
+![React Router](https://img.shields.io/badge/React_Router-8-a74931?style=flat-square)
+![React](https://img.shields.io/badge/React-19-a74931?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-a74931?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-a74931?style=flat-square)
+
+[Features](#features) · [Quick start](#local-development) · [Roadmap](#roadmap) · [Developer guide](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+</div>
+
+---
+
+## Why SLogan?
+
+Most practice tests stop at a score. SLogan starts there. After every exercise you see which question types cost you marks, read the reasoning behind each answer, and jump to the exact sentence in the passage that proves it.
+
+This repository is the web app, for learners and for the staff who write the exercises. It talks to the [SLogan API](https://github.com/Superuj1986/language-api).
+
+## Features
+
+**For learners**
+
+- 📖 **Short lessons** open to everyone, no account needed
+- ✍️ **Side-by-side practice** with the passage on the left and questions on the right
+- 💾 **Autosave** after every answer, so you can leave and pick up where you stopped
+- 📊 **Clear results** with accuracy, time, and marks by question type
+- 🔍 **Explanations with evidence** highlighted in the passage
+- 🔁 **Retries** that keep your earlier results
+
+**For editors and admins**
+
+- 📝 **Exercise editor** with draft, preview and publish
+- 🗂️ **Safe updates**: publishing a new version never changes an old result
+- 👥 **User directory** with search, for admins
+
+## Built with
+
+| | |
+| --- | --- |
+| **Framework** | React Router 8 with server-side rendering, React 19 |
+| **Data** | TanStack Query 5 |
+| **Styling** | Tailwind CSS 4, with SLogan's Paper + Clay theme |
+| **Tooling** | TypeScript, Vite 8 |
 
 ## Local development
 
-Use Node.js 24 and npm 11. Run these commands from this repository root.
+You need [Node.js 24](https://nodejs.org), which runs React Router's dev server and build, and the [SLogan API](https://github.com/Superuj1986/language-api) running on port 3000.
 
 ```bash
+git clone https://github.com/Superuj1986/language-cms.git
+cd language-cms
 npm ci
 npm run dev
 ```
 
-Open [the home page](http://localhost:5173). The home page and standalone checks work without the API. Start the Language API to register, sign in, recover a password or view users.
+Open [localhost:5173](http://localhost:5173) and create an account.
 
-| Server setting | Default | Purpose |
+### Settings
+
+Everything works locally without any settings. Set these as environment variables when you need them.
+
+| Variable | Purpose | Default |
 | --- | --- | --- |
-| `API_ORIGIN` | `http://127.0.0.1:3000` | NestJS endpoint reached by the CMS server |
-| `CMS_ORIGIN` | Incoming request origin | Public origin used to validate form submissions |
+| `API_ORIGIN` | Address of the API, as seen from the CMS server | `http://127.0.0.1:3000` |
+| `CMS_ORIGIN` | Public address of the CMS | Not set |
+| `CONTACT_EMAIL` | Shows the contact page and its footer link | Hidden |
 
-The defaults require no CMS environment file. For a different public address, set `CMS_ORIGIN` on both servers with scheme and port and no trailing slash. Keep database credentials in the API checkout.
+### Commands
 
-### Hosting behind an HTTPS proxy
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run check` | Type check, build and test |
+| `npm run build` | Build for production |
+| `npm start` | Serve the build. Set `PORT=3001` if the API uses 3000 |
 
-Set `CMS_ORIGIN=https://dotuanlong.cv` on the CMS and API and set `NODE_ENV=production` for the running services. The CMS needs an `API_ORIGIN` reachable from its server. Use HTTPS for a public API endpoint. Keep form bodies, session cookies and reset tokens out of access logs.
+## Take the tour
 
-React Router checks action origins before route code runs. The [build configuration](react-router.config.ts) permits the exact public host defined in [site.ts](app/config/site.ts) when the proxy connects to Node over HTTP. The routes also check the full origin, including HTTPS. For a domain change, update the public origin, rebuild and redeploy the CMS, and update the runtime settings. Avoid wildcard hosts.
+| Page | Who | What you will see |
+| --- | --- | --- |
+| `/learn` | Everyone | Reading strategies |
+| `/practice` | Everyone, sign in to start | The exercises |
+| `/progress` | Learners | Every attempt, finished or not |
+| `/results/:id` | Learners | Score, breakdown and explanations |
+| `/admin/reading` | Editors, admins | The exercise editor |
+| `/admin/users` | Admins | The user directory |
 
-After deployment, open the HTTPS login page. Check a rejected login with a test account and a successful sign-in. An HTTP 400 with a generic error on `/login.data` can indicate a proxy origin mismatch. Verify the configured origin and rebuilt CMS before investigating credentials. A 403 can indicate the route's full origin check failed.
-
-## Account flows
-
-- Register at [signup](http://localhost:5173/signup), then [sign in](http://localhost:5173/login) to view [your account](http://localhost:5173/account).
-- Use [forgot password](http://localhost:5173/forgot) to request a link. In local preview mode, open the complete link from the API checkout’s `.mail-preview/` directory.
-- The [Users directory](http://localhost:5173/admin/users) supports search and pagination. To grant access to an existing account, run `npm run admin -- you@example.com` from the API checkout using your own email.
+New accounts are learners. To get staff access, [promote your account](https://github.com/Superuj1986/language-api#administrator-access) from the API.
 
 ## Reading pilot
 
-Start the matching API after its Reading migration and local seed. Open /learn or /practice publicly. Sign in to begin a passage. Editors and admins can open /admin/reading from Account, save a structured draft, preview it and publish. Each publication keeps existing attempts on their original revision. Set CONTACT_EMAIL in the CMS server environment and restart to expose /contact and its footer link. Leave it unset to keep the page hidden.
+The first exercise is *The station garden*: one original passage with six questions. [Load it from the API](https://github.com/Superuj1986/language-api#ielts-reading-pilot), then open `/practice`.
 
-The [Reading resource](app/routes/reading-data.ts) forwards only the tests and attempts paths through the same-origin server. [Query hooks](app/reading/data.ts) read the catalog, history and review. [Autosave](app/reading/use-answers.ts) queues changes in memory and waits for a PostgreSQL acknowledgement for each one. Wait for Saved before closing. Unsaved changes can be lost on closing the tab. Retry failed saves in place. If another tab changed the version, reload to read the saved state. Submission waits for an empty queue.
+Each answer goes straight to PostgreSQL. Wait for **Saved** before closing the tab. If a save fails, retry it on the page. If the exercise changed in another tab, reload to see the latest answers.
 
-My progress lists attempts. The elapsed timer includes time away. Results use all questions as the accuracy denominator. Review starts with the question type with the most missed marks, including blanks. View all explanations opens a continuous list grouped by passage. Question links scroll to that item in the same list. Show in passage highlights the matching evidence.
+## Project structure
 
-## Verification
+```txt
+app/
+├── routes/          # Pages and same-origin data endpoints
+├── reading/         # Lessons, player, results and editor
+├── components/      # Button, Card, Input
+├── layouts/         # Learner and staff layouts
+├── config/          # Site name and environment settings
+├── api.server.ts    # Requests to the API, server only
+└── routes.ts        # Route registration
+```
 
-Run `npm run check` for route type generation, TypeScript, a production build and a server-rendered home-page test. Run `npm start` to serve the build. Set `PORT=3001` if the API is using port 3000.
+## Hosting behind an HTTPS proxy
 
-### Optional integration test with the API
+1. Set `PUBLIC_ORIGIN` in [site.ts](app/config/site.ts) to your domain, then rebuild.
+2. Run the CMS and API with `NODE_ENV=production` and `CMS_ORIGIN` set to the same HTTPS address.
+3. Set `API_ORIGIN` to an address the CMS server can reach.
+4. Open the login page and test one wrong password and one correct sign-in.
 
-The [account test](tests/accounts.mjs) expects a sibling API checkout named `api`. This layout is needed only for this test. For normal development the CMS reaches the API over HTTP.
+A 400 on `/login.data` or a 403 after deployment usually means the origin does not match. Keep form bodies, cookies and reset links out of access logs.
 
-1. In the API checkout, install dependencies and complete database setup. Run `npm run db:generate`, `npm run db:test` and `npm run check`.
-2. In this checkout, run `npm run check` and then `npm run test:accounts`.
+## Optional integration test with the API
 
-The test starts the compiled API on port 39187, reads the API’s local test credentials and exercises signup, sign-in, role enforcement, recovery and logout. It removes its temporary account and preview afterward.
+This test signs up, signs in, checks roles and resets a password against a real API. It expects the API checkout next to this one, in a folder named `api`.
 
-## Code map
+1. In the API folder, finish the database setup, then run `npm run db:generate`, `npm run db:test` and `npm run check`.
+2. Here, run `npm run check`, then `npm run test:accounts`.
 
-[Route registration](app/routes.ts) connects pages and resources. [Server requests](app/api.server.ts) forward the session cookie to NestJS. Account pages use the [learner layout](app/layouts/LearnerLayout.tsx). The [admin directory](app/routes/users.tsx) uses TanStack Query through the same-origin `/data/users` resource. Both the route loader and the API enforce admin access.
+## Roadmap
+
+- [x] Accounts and roles
+- [x] First Reading exercise
+- [ ] Complete Reading: all question types and full 40-question tests
+- [ ] Listening
+- [ ] Writing and Speaking
+- [ ] Full IELTS simulations
+- [ ] TOEIC and JLPT
+
+SLogan is in active development and has no public release yet.
+
+## Contributing
+
+Start with the [developer guide](CONTRIBUTING.md). AI coding agents should read [AGENTS.md](AGENTS.md) first.
